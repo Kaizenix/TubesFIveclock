@@ -1,0 +1,57 @@
+Fiveclock | Verifikasi ulang 11 Desember 2026
+Python 3.12.16 | OpenCV 4.11.0.86 | Chromium 158.0.8127.0
+
+Dataset PKLot
+
+PASS SHA-256 arsip PKLot cocok dengan data/source.json.
+PASS 61 JPG dan 61 XML cocok byte per byte dengan sumber PKLot.
+PASS 24 foto pengembangan, 36 foto uji, satu referensi, dan tanggal terpisah.
+PASS 3.791 JPG dan 3.791 XML UFPR04 tersedia.
+
+python -m pip check
+No broken requirements found.
+
+python -m unittest discover -s tests -v
+test_active_stages (test_fiveclock.FiveclockTests.test_active_stages) ... ok
+test_all_application_predictions_match_evaluation (test_fiveclock.FiveclockTests.test_all_application_predictions_match_evaluation) ... ok
+test_metrics_from_predictions (test_fiveclock.FiveclockTests.test_metrics_from_predictions) ... ok
+test_missing_configuration (test_fiveclock.FiveclockTests.test_missing_configuration) ... ok
+test_missing_dataset_image (test_fiveclock.FiveclockTests.test_missing_dataset_image) ... ok
+test_percentile_normalization (test_fiveclock.FiveclockTests.test_percentile_normalization) ... ok
+test_reference_and_date_splits (test_fiveclock.FiveclockTests.test_reference_and_date_splits) ... ok
+test_upload_and_invalid_inputs (test_fiveclock.FiveclockTests.test_upload_and_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.939s
+
+OK
+
+python parking.py --output ../final-qa/proposal
+
+PASS 13 keluaran evaluasi proposal identik byte per byte dengan results/.
+
+python tests/browser_smoke.py --url http://127.0.0.1:8765 --chromium /tmp/chromium
+PASS foto uji default, empat petak, dan label XML
+PASS pemilihan foto dan filter cuaca
+PASS enam pilihan dan visualisasi tahap yang sesuai
+PASS ringkasan evaluasi dan perbandingan status foto yang sama
+PASS unduhan PNG dan CSV berisi empat baris data
+PASS unggah, jumlah kosong, dan file tidak valid
+
+python tests/browser_smoke.py --url http://127.0.0.1:8766 --chromium /tmp/chromium --dataset-ufpr04 ../final-qa/UFPR04 --evidence ../final-qa/evidence
+PASS indeks 3.791 foto dan kecocokan API dengan CSV pada enam metode di tiga profil
+PASS ringkasan tanggal baru, perbandingan 28 petak, dan unduhan PNG/CSV
+PASS unggahan foto memakai profil ROI yang dipilih
+
+python batch_ufpr04.py ../final-qa/UFPR04 --workers 6 --output ../final-qa/batch
+500/3791 citra selesai.
+1000/3791 citra selesai.
+1500/3791 citra selesai.
+2000/3791 citra selesai.
+2500/3791 citra selesai.
+3000/3791 citra selesai.
+3500/3791 citra selesai.
+seluruh_ufpr04_deskriptif [('baseline', 0.9151), ('klasik_lengkap', 0.306), ('tanpa_normalisasi', 0.3402), ('tanpa_canny', 0.3187), ('tanpa_morfologi', 0.3054), ('hog_svm', 0.6351)]
+tanggal_baru [('baseline', 0.8987), ('klasik_lengkap', 0.3076), ('tanpa_normalisasi', 0.3244), ('tanpa_canny', 0.3101), ('tanpa_morfologi', 0.3076), ('hog_svm', 0.6288)]
+Citra 3791, observasi 106148, label XML valid 105845.
+PASS empat keluaran batch identik byte per byte dengan results/ufpr04_lengkap/.
