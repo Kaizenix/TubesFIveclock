@@ -1,0 +1,8 @@
+# Keep original XML bytes and accept the PKLot archive's CRLF line endings.
+data/annotations/*.xml -text whitespace=cr-at-eol
+
+# Preserve checksum-bound inputs and exported result bytes on Windows.
+data/manifest.json -text
+results/parameter.json -text
+results/*.csv -text whitespace=cr-at-eol
+results/ufpr04_lengkap/*.csv -text whitespace=cr-at-eol

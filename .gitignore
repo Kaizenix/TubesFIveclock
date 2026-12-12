@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+hasil_percobaan/
+
+# Keep downloaded PKLot data local.
+/dataset/
+/UFPR04/
+/PKLot/
