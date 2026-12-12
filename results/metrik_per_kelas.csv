@@ -1,0 +1,13 @@
+skenario,kelas,precision,recall,f1,support
+baseline,Kosong,1.0,0.8928571428571429,0.9433962264150944,56
+baseline,Terisi mobil,0.9361702127659575,1.0,0.967032967032967,88
+klasik_lengkap,Kosong,0.0,0.0,0.0,56
+klasik_lengkap,Terisi mobil,0.6111111111111112,1.0,0.7586206896551724,88
+tanpa_normalisasi,Kosong,0.0,0.0,0.0,56
+tanpa_normalisasi,Terisi mobil,0.6111111111111112,1.0,0.7586206896551724,88
+tanpa_canny,Kosong,0.0,0.0,0.0,56
+tanpa_canny,Terisi mobil,0.6111111111111112,1.0,0.7586206896551724,88
+tanpa_morfologi,Kosong,0.0,0.0,0.0,56
+tanpa_morfologi,Terisi mobil,0.6111111111111112,1.0,0.7586206896551724,88
+hog_svm,Kosong,0.8888888888888888,1.0,0.9411764705882353,56
+hog_svm,Terisi mobil,1.0,0.9204545454545454,0.9585798816568047,88
